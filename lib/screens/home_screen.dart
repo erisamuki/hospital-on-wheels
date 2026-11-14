@@ -140,7 +140,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
         const SizedBox(height: 18),
         Text(
-          'Access care with complete confidence.',
+          'The scan comes to you.',
           style: Theme.of(context).textTheme.displayMedium?.copyWith(
             color: Colors.white,
             fontSize: 56,
@@ -158,7 +158,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
         const SizedBox(height: 20),
         const Text(
-          'Quality healthcare close to home. Visit us in Mukono, opposite the Lands Office.',
+          'Hospital Imaging on Wheels is a fully equipped mobile imaging unit parked opposite the Mukono Lands Office. X-ray, ultrasound, CT, and ECG — delivered without the cost, queue, or distance of a referral hospital.',
           style: TextStyle(
             color: Color(0xE6FFFFFF),
             fontSize: 20,
@@ -256,15 +256,20 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 30),
               LayoutBuilder(
                 builder: (context, constraints) {
-                  final columns = constraints.maxWidth >= 800 ? 3 : (constraints.maxWidth >= 520 ? 2 : 1);
+                  final columns = constraints.maxWidth >= 1100
+                      ? 4
+                      : (constraints.maxWidth >= 800
+                            ? 3
+                            : (constraints.maxWidth >= 520 ? 2 : 1));
                   final width = (constraints.maxWidth - (columns - 1) * 18) / columns;
                   return Wrap(
                     spacing: 18,
                     runSpacing: 18,
                     children: [
-                      _careItem(width, 0, 'lib/assets/IMG_8697.jpg', Icons.medical_services_outlined, 'Explore care', 'Speak with our team about the care and services available.'),
-                      _careItem(width, 1, 'lib/assets/IMG_8727.jpg', Icons.calendar_month_outlined, 'Book a visit', 'Request an appointment at our Mukono hospital.'),
-                      _careItem(width, 2, 'lib/assets/IMG_8779.jpg', Icons.directions_outlined, 'Plan your visit', 'Find us in Mukono, opposite the Lands Office.'),
+                      _careItem(width, 0, 'lib/assets/IMG_8715.jpg', Icons.medical_services_outlined, 'CT Scan', 'CT scan services for detailed diagnostic imaging.'),
+                      _careItem(width, 1, 'lib/assets/IMG_8714.jpg', Icons.monitor_heart_outlined, 'ECG / Heart Monitoring', 'ECG testing and heart monitoring services.'),
+                      _careItem(width, 2, 'lib/assets/IMG_8727.jpg', Icons.camera_alt_outlined, 'Digital X-ray', 'Digital X-ray imaging for diagnostic care.'),
+                      _careItem(width, 3, 'lib/assets/IMG_8779.jpg', Icons.graphic_eq_outlined, 'Ultrasound Scan', 'Ultrasound imaging for diagnostic assessment.'),
                     ],
                   );
                 },
