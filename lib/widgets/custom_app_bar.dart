@@ -93,7 +93,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                     ElevatedButton.icon(
                       onPressed: () => Navigator.pushNamed(context, '/appointment'),
                       icon: const Icon(Icons.calendar_month_outlined, size: 18),
-                      label: Text(isWide ? 'Book appointment' : 'Book'),
+                      label: Text(isWide ? 'Book a medical camp' : 'Camp'),
                     ),
                   ],
                 ),

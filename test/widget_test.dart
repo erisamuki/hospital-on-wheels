@@ -17,7 +17,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Hospital Imaging on Wheels'), findsWidgets);
-    expect(find.text('Access care with complete confidence.'), findsOneWidget);
-    expect(find.textContaining('Lands Office'), findsWidgets);
+    expect(find.text('The scan comes to you.'), findsOneWidget);
+    expect(
+      find.text(
+        'We bring medical imaging straight to your location. With Hospital Imaging on Wheels, our mobile unit travels to you for convenient X-ray, ultrasound, CT, and ECG scans.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Book a medical camp'), findsOneWidget);
   });
 }

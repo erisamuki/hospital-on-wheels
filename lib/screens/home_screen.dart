@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../core/app_colors.dart';
 import '../widgets/custom_app_bar.dart';
 import '../widgets/footer_widget.dart';
@@ -158,7 +159,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
         const SizedBox(height: 20),
         const Text(
-          'Hospital Imaging on Wheels is a fully equipped mobile imaging unit parked opposite the Mukono Lands Office. X-ray, ultrasound, CT, and ECG — delivered without the cost, queue, or distance of a referral hospital.',
+          'We bring medical imaging straight to your location. With Hospital Imaging on Wheels, our mobile unit travels to you for convenient X-ray, ultrasound, CT, and ECG scans.',
           style: TextStyle(
             color: Color(0xE6FFFFFF),
             fontSize: 20,
@@ -199,7 +200,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ElevatedButton.icon(
               onPressed: () => Navigator.pushNamed(context, '/appointment'),
               icon: const Icon(Icons.calendar_month_outlined),
-              label: const Text('Book an appointment'),
+              label: const Text('Book a medical camp'),
             )
                 .animate(delay: 600.ms)
                 .fadeIn(duration: 500.ms)
@@ -209,10 +210,27 @@ class _HomeScreenState extends State<HomeScreen> {
                   duration: 500.ms,
                   curve: Curves.easeOutCubic,
                 ),
+            OutlinedButton.icon(
+              onPressed: () => _scrollTo(_contactKey),
+              icon: const Icon(Icons.chat_outlined),
+              label: const Text('WhatsApp us'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Colors.white,
+                side: const BorderSide(color: Colors.white70),
+              ),
+            )
+                .animate(delay: 650.ms)
+                .fadeIn(duration: 500.ms)
+                .move(
+                  begin: const Offset(0, 20),
+                  end: Offset.zero,
+                  duration: 500.ms,
+                  curve: Curves.easeOutCubic,
+                ),
             ElevatedButton.icon(
-              onPressed: () => _showLocation(context),
+              onPressed: () => _openDirections(context),
               icon: const Icon(Icons.location_on_outlined),
-              label: const Text('Find our hospital'),
+              label: const Text('Get directions'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
@@ -356,9 +374,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(height: 22),
                   OutlinedButton.icon(
-                    onPressed: () => _showLocation(context),
+                    onPressed: () => _openDirections(context),
                     icon: const Icon(Icons.location_on_outlined),
-                    label: const Text('View location details'),
+                    label: const Text('Get directions'),
                   ),
                 ],
               );
@@ -386,15 +404,20 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void _showLocation(BuildContext context) {
-    showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Visit Hospital Imaging on Wheels'),
-        content: const Text('Mukono, opposite the Lands Office.'),
-        actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close'))],
-      ),
+  Future<void> _openDirections(BuildContext context) async {
+    final opened = await launchUrl(
+      Uri.https('www.google.com', '/maps/dir/', {
+        'api': '1',
+        'destination':
+            'Hospital Imaging on Wheels, opposite the Lands Office, Mukono, Uganda',
+      }),
+      mode: LaunchMode.externalApplication,
     );
+    if (!opened && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not open directions. Please try again.')),
+      );
+    }
   }
 }
 

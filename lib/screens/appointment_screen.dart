@@ -55,7 +55,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(vertical: 40),
                   child: const Center(
-                    child: Text('Book an Appointment', style: TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.bold)),
+                    child: Text('Book a Medical Camp', style: TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.bold)),
                   ),
                 ),
                 Padding(
@@ -76,7 +76,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
                             const SizedBox(height: 16),
                             _buildTextField(_phoneController, 'Phone Number', Icons.phone, keyboardType: TextInputType.phone),
                             const SizedBox(height: 24),
-                            const Text('Appointment Details', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.primary)),
+                            const Text('Medical Camp Details', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppColors.primary)),
                             const SizedBox(height: 24),
                             DropdownButtonFormField<String>(
                               initialValue: _selectedService,
@@ -138,7 +138,7 @@ class _AppointmentScreenState extends State<AppointmentScreen> {
   void _submitForm() {
     if (_formKey.currentState!.validate()) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Appointment request submitted successfully! We will contact you shortly.'), backgroundColor: Colors.green),
+        const SnackBar(content: Text('Medical camp request submitted successfully! We will contact you shortly.'), backgroundColor: Colors.green),
       );
       // TODO: Integrate Firebase Firestore save here in the next step
     }
